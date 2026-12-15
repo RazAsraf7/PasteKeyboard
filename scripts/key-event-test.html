@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Key event test</title>
+<style>
+  :root { color-scheme: light dark; --bg: #fff; --fg: #111; --muted: #666; --line: #ddd; --hl: #e8f4ff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #16181d; --fg: #e6e9ef; --muted: #9aa3b2; --line: #2c313a; --hl: #1f2a38; } }
+  body { background: var(--bg); color: var(--fg); font: 14px/1.4 -apple-system, system-ui, sans-serif; margin: 0; padding: 16px; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p { color: var(--muted); margin: 0 0 12px; }
+  textarea { width: 100%; box-sizing: border-box; height: 60px; font: 16px ui-monospace, Menlo, monospace; background: var(--bg); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+  button { margin: 8px 0 12px; }
+  table { border-collapse: collapse; width: 100%; font: 13px ui-monospace, Menlo, monospace; }
+  th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  tr.down td { background: var(--hl); }
+  .wrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<h1>Key event test</h1>
+<p>Click in the box, then press keys (or let PasteKeyboard type into it). Each key event the browser receives is listed below, newest first.</p>
+<textarea id="input" autofocus placeholder="Click here and press keys…"></textarea>
+<button id="clear" type="button">Clear</button>
+<div class="wrap">
+<table>
+  <thead><tr><th>#</th><th>event</th><th>key</th><th>code</th><th>keyCode</th><th>shift</th><th>alt</th><th>ctrl</th><th>meta</th><th>location</th></tr></thead>
+  <tbody id="log"></tbody>
+</table>
+</div>
+<script>
+  const log = document.getElementById('log');
+  const input = document.getElementById('input');
+  let n = 0;
+  function show(e) {
+    const tr = document.createElement('tr');
+    if (e.type === 'keydown') tr.className = 'down';
+    const cells = [++n, e.type, JSON.stringify(e.key), e.code, e.keyCode, e.shiftKey, e.altKey, e.ctrlKey, e.metaKey, e.location];
+    for (const c of cells) { const td = document.createElement('td'); td.textContent = String(c); tr.appendChild(td); }
+    log.prepend(tr);
+  }
+  input.addEventListener('keydown', show);
+  input.addEventListener('keyup', show);
+  document.getElementById('clear').addEventListener('click', () => { log.innerHTML = ''; input.value = ''; n = 0; input.focus(); });
+</script>
+</body>
+</html>
