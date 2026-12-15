@@ -20,7 +20,7 @@ struct TypeClipboardApp: App {
             }
             CommandGroup(replacing: .help) {
                 Button("PasteKeyboard Help") {
-                    if let url = URL(string: "https://github.com/ArbenP/TypeClipboard") {
+                    if let url = URL(string: "https://github.com/RazAsraf7/PasteKeyboard") {
                         NSWorkspace.shared.open(url)
                     }
                 }
